@@ -279,3 +279,11 @@ body { background: var(--bg); color: var(--fg); transition: background-color .25
 #txt { align-items: baseline !important; }
 #txt > div { line-height: 1 !important; margin: 0 !important; padding: 0 !important; }
 #txt .role { align-items: baseline !important; }
+
+/* mobile: home nav full-width like Notes (stronger selector) */
+@media (max-width: 640px) {
+  html body .pnav { margin-left: 0 !important; margin-right: 0 !important; padding-left: 16px !important; padding-right: 16px !important; }
+}
+
+/* same text rendering on every nav */
+.pnav, .pnav a, .ab-nav, .ab-nav a, .nt-nav, .nt-nav a { -webkit-font-smoothing: antialiased !important; -moz-osx-font-smoothing: grayscale !important; font-weight: 400 !important; }
