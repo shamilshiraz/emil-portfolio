@@ -34,6 +34,7 @@ export const projects = [
     collaborators: ['Manshad CV, owner', 'Pookutti, photo', 'Moosa Rizwi, designer'],
     service: 'Brand Strategy & Creative Direction',
     client: 'Subspace',
+    gallery: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => '/projects/subspace/ss0' + n + '.webp'),
   },
   { name: 'Subtle',        image: subtle,       bg: '#15151a', accent: '#0a45c2' },
 ].map((p) => ({

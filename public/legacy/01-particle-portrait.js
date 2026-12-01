@@ -2,7 +2,7 @@
 /* landing page: light-cloud portrait */
 (function () {
 const site=document.getElementById('site'),stage=document.getElementById('stage'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-const BG='#2A2C82',COUNT=34000,CUT=.18,FADE=.18,SIZE=1.1,AMB=.32;
+const BG='#8E0012',COUNT=34000,CUT=.18,FADE=.18,SIZE=1.1,AMB=.32;
 let CW=0,CH=0,DPR=1,pts=null,N=0,iw=1,ih=1;
 let tx=.5,ty=.5,cx=.5,cy=.5,hasPtr=false,lastPtr=0,t0=performance.now();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -126,7 +126,7 @@ requestAnimationFrame(frame);
 
 // typed role words: type, pause, backspace, repeat, with a blinking caret. Starts only when the page is fully open.
 const typed=document.getElementById('typed'),caret=document.getElementById('caret'),cyc=document.getElementById('cyc');
-const words=['Strategist','Director','Technologist'];
+const words=['Strategist','Director','Technologist', 'Generalist'];
 let run=0;
 function measure(){
   let max=0;

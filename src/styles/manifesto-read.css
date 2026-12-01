@@ -1,0 +1,86 @@
+/* Manifesto: read-along — pinned while you scroll, words fade out / light up one by one */
+.manifesto.manifesto--read{
+    position:relative;
+    height:260vh;            /* scroll length of the effect */
+    padding:0;
+  }
+  .manifesto--read .mf-stage{
+    position:sticky;
+    top:0;
+    height:100vh;
+    height:100dvh;
+    display:grid;
+    place-items:center;
+    padding:0 24px;
+    overflow:hidden;
+  }
+  .manifesto--read .mf-a,
+  .manifesto--read .mf-b{ grid-area:1 / 1; }
+  .manifesto--read .mf-b{ visibility:hidden; }
+  
+  /* second text — exact styles from AboutIntro */
+  .manifesto.manifesto--read .about-intro-text{
+    max-width:780px;
+    margin:0;
+    font-family:Georgia, "Times New Roman", serif;
+    font-size:clamp(26px, 3.3vw, 38px);
+    font-weight:400;
+    line-height:1.08;
+    letter-spacing:-0.035em;
+    color:#111;
+    text-transform:none;
+    text-align:center;
+  }
+  .manifesto--read .about-intro-highlight{
+    color:#292d83;
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:3px;
+  }
+  @media (max-width:600px){
+    .manifesto.manifesto--read .about-intro-text{
+      font-size:clamp(25px, 7vw, 32px);
+      line-height:1.15;
+      letter-spacing:-0.025em;
+    }
+  }
+/* ---------- hover takeover: hovering ideas / point of view / feel fills the screen ---------- */
+.manifesto--read .mf-media{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+.manifesto--read .mf-m{ position:absolute; inset:0; opacity:0; transition:opacity .3s ease; }
+.manifesto--read .mf-m.on{ opacity:1; }
+.manifesto--read .mf-m img,
+.manifesto--read .mf-m video{ display:block; width:100%; height:100%; object-fit:cover; }
+.manifesto--read .mf-a,
+.manifesto--read .mf-b{ position:relative; z-index:1; }
+.manifesto--read .about-intro-highlight:not([data-ready="1"]){ pointer-events:none; }
+.manifesto--read .about-intro-highlight[data-ready="1"]{ cursor:pointer; }
+
+/* while hovering: every other word disappears, the hovered word stays in place in white */
+.manifesto--read.is-hover .mf-a,
+.manifesto--read.is-hover .mf-b .rw{ visibility:hidden; }
+.manifesto--read.is-hover .mf-b .about-intro-highlight.is-active{
+  visibility:visible;
+  color:#fff;
+  text-decoration-color:#fff;
+}
+
+/* while a hover photo is showing, keep it above every other section (the nav stays on top) */
+.manifesto--read.is-hover .mf-stage{ z-index:900; }
+
+/* scatter: the headline is drawn as dots on a canvas; the real text stays (for screen readers) but is invisible */
+.manifesto--read .mf-dots { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.manifesto--read.is-hover .mf-dots { visibility: hidden; }
+
+/* constellation background behind the headline */
+.manifesto--read .mf-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* constellation background: behind the text, filling the section */
+.manifesto--read .mf-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* background canvas: behind the text, filling the section */
+.manifesto--read .mf-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* scatter: headline drawn as dots; the real text stays for screen readers but is invisible */
+.manifesto.manifesto--read h1.mf-a { color: transparent !important; }
+.manifesto.manifesto--read .about-intro-text { font-weight: 400; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; color: #111; }
+.manifesto.manifesto--read .about-intro-highlight { color: #C70119 !important; text-decoration-color: #C70119 !important; }

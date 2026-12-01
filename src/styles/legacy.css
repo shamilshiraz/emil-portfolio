@@ -7,8 +7,8 @@ html.pre{background:#000}html.pre body{visibility:hidden}
 :root {
   --bg: #ffffff;
   --fg: #000000;
-  --indigo: #ad1f23;
-  --intro-accent: #ad1f23;
+  --indigo: #8E0012;
+  --intro-accent: #C70119;
   --font-display: "EB Garamond", Georgia, "Times New Roman", serif;
   --rule: #9a9a9a;
   --font-body: "PP Kyoto", Georgia, "Times New Roman", serif;
@@ -677,7 +677,7 @@ html.ct-open, html.ct-open body { overflow: hidden; }
 }
 .ct-send:hover { background: #fff; color: var(--indigo); }
 .ct-send[disabled] { opacity: .55; cursor: default; }
-.ct-status { margin: 0; color: #b3261e; min-height: 1.5em; }
+.ct-status { margin: 0; color: #C70119; min-height: 1.5em; }
 .ct-done { display: none; }
 .ct.is-done .ct-form, .ct.is-done .ct-lede { display: none; }
 .ct.is-done .ct-done { display: block; }

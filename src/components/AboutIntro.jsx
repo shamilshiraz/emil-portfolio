@@ -2,6 +2,7 @@
 import React from "react";
 
 export default function AboutIntro() {
+  return null; // this text is now in Manifesto (read-along)
   return (
     <>
       <style>{`

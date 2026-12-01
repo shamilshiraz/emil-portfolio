@@ -1,0 +1,19 @@
+/* new braille loader — black dots on white; #loader beats the old .loader rules in legacy.css */
+html.is-loading, html.is-loading body { overflow: hidden; }
+#loader {
+  position: fixed; inset: 0; z-index: 9999; background: #fff; overflow: hidden;
+  transition: background-color .7s ease;
+}
+#loader.live { background: transparent; z-index: 40; pointer-events: none; }
+#loader.live .pct { opacity: 0; }
+#stage .word { color: transparent; }
+html { scrollbar-gutter: stable; }
+#loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#loader .pct {
+  position: absolute; right: max(clamp(20px, 3vw, 44px), env(safe-area-inset-right, 0px));
+  bottom: max(clamp(18px, 2.6vw, 38px), env(safe-area-inset-bottom, 0px));
+  font-family: var(--font-display); color: #000; line-height: 1;
+  font-size: clamp(30px, 4.6vw, 68px); letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  transition: opacity .35s ease;
+}

@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { createWorks } from '../engine/createWorks.js';
 import { pad, inkFor } from '../engine/utils.js';
 import './SelectedWorks.css';
+import ProjectView from './ProjectView.jsx';
 
 /*
  * The wavy-cloth carousel (← → arrows, drag, keyboard) + the project detail view.
@@ -18,6 +19,7 @@ export default function SelectedWorks({ projects }) {
   const el = useRef({});          // DOM nodes handed to the engine
   const engine = useRef(null);
   const [shown, setShown] = useState(0); // which project's text is in the detail panel
+  const [pv, setPv] = useState(-1); // project page that is open (-1 = none)
   const d = projects[shown] ?? projects[0];
 
   useEffect(() => {
@@ -34,26 +36,44 @@ export default function SelectedWorks({ projects }) {
       hooks: {
         // flushSync so the new text is in the DOM before the engine starts fading it in
         onContent: (i) => flushSync(() => setShown(i)),
+        onOpen: (i) => setPv(i),
       },
     });
     return () => { engine.current?.destroy(); engine.current = null; };
   }, [projects]);
 
+  // the page turns black while Selected Works is on screen
+  useEffect(() => {
+    const root = document.documentElement;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const t = document.querySelector(".sw-title"), w = el.current.works;
+      if (!t || !w) return;
+      const a = t.getBoundingClientRect(), b = w.getBoundingClientRect(), vh = window.innerHeight;
+      const wr = document.getElementById("works").getBoundingClientRect(), kin = Math.min(1, Math.max(0, (vh * 0.6 - wr.top) / (vh * 0.6))), kout = Math.min(1, Math.max(0, (document.querySelector(".xsec") ? document.querySelector(".xsec").getBoundingClientRect().top : wr.bottom) / (vh * 0.05))), k0 = Math.min(kin, kout), k = k0 * k0 * (3 - 2 * k0); root.classList.remove("sw-dark"); root.style.setProperty("--swk", k.toFixed(3));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); root.classList.remove("sw-dark"); };
+  }, []);
+
   const ref = (name) => (node) => { el.current[name] = node; };
 
   return (
     <>
-      <h2 className="statement sw-title">Selected works</h2>
 
       <section id="works" ref={ref('works')}>
         <div id="stage" ref={ref('stage')}>
           <canvas id="gl" ref={ref('canvas')} />
-          <div className="ui mono" id="nav">Drag &middot; click &middot; arrows</div>
+          <h2 className="statement sw-title sw-title--pinned">Selected works</h2>
+          <div className="ui mono" id="nav">Scroll &middot; drag &middot; click</div>
           <div className="ui mono" id="count" ref={ref('count')}>{projects[0]?.name}</div>
           <div className="ui mono" id="hint" ref={ref('hint')}>Click on it to view fully</div>
           <div id="prog" ref={ref('prog')} />
-          <button className="ui sw-arrow sw-prev" aria-label="Previous project" onClick={() => engine.current?.step(-1)}>&larr;</button>
-          <button className="ui sw-arrow sw-next" aria-label="Next project" onClick={() => engine.current?.step(1)}>&rarr;</button>
+          <a className="ui sw-all" href="#all-works">View all <span aria-hidden="true">&rarr;</span></a>
 
           {/* className is owned by the engine (adds/removes "on" and "nav"); keep it static here */}
           <aside id="panel" aria-live="polite" ref={ref('panel')}>
@@ -116,6 +136,7 @@ export default function SelectedWorks({ projects }) {
         </div> 
       </section>
 
+      {pv >= 0 && <ProjectView project={projects[pv]} onClose={() => setPv(-1)} onNext={() => setPv((pv + 1) % projects.length)} />}
       <div id="dot" ref={ref('dot')} />
       <div id="tip" ref={ref('tip')} />
     </>

@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 const scripts = [
   '00-intro-reveal.js',
   '01-particle-portrait.js',
-  '02-approach-type.js',
+  // '02-approach-type.js',   // Approach section is turned off in App.jsx
   '03-loader.js',
   '04-scroll-hint.js',
   '05-works-drawer.js',
@@ -24,7 +24,7 @@ export default function LegacyScripts() {
         if (cancelled) return;
         await new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          script.src = `/legacy/${file}`;
+          script.src = `/legacy/${file}?t=${import.meta.env.DEV ? Date.now() : 1}`;
           script.async = false;
           script.onload = () => { loaded.push(script); resolve(); };
           script.onerror = () => reject(new Error(`Could not load ${file}`));

@@ -34,8 +34,8 @@ html.open{overflow:hidden}
 #nav{top:22px;left:26px;line-height:1.9;opacity:.75}
 #count{top:22px;right:26px;font-variant-numeric:tabular-nums;opacity:.75}
 #hint{bottom:20px;left:26px;opacity:.6}
-#prog{display:none}
-html.open #works .ui{opacity:0!important;pointer-events:none}
+#prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:#C70119;opacity:1;z-index:3;transition:opacity .4s}
+html.open #works .ui,html.open #prog{opacity:0!important;pointer-events:none}
 
 /* carousel arrows */
 #works .sw-arrow{
@@ -113,3 +113,66 @@ html.open #panel .btn,html.open #works a,html.open #gal{cursor:none}
 #panel.nav #gal{opacity:0;transition:opacity .3s ease}
 #panel.nav.on #gal{opacity:1;transition:opacity .5s ease .08s}
 #panel.nav #grid .tile{opacity:1;transform:none;transition:none}
+/* ---------- page fades to black while Selected Works is on screen ---------- */
+html, body, main, .page, h2.statement.sw-title {
+  transition: background-color 1s cubic-bezier(.4, 0, .2, 1), color 1s cubic-bezier(.4, 0, .2, 1);
+}
+html.sw-dark, html.sw-dark body, html.sw-dark main, html.sw-dark .page {
+  background-color: #000 !important;
+  color: #fff;
+}
+html.sw-dark h2.statement.sw-title { color: #fff; }
+
+/* hide the corner labels (they clash with the nav) */
+#works #nav, #works #count { display:none; }
+#works #hint { display:none; }
+
+/* read-along text turns light with the page, so it never sits dark-on-black */
+.manifesto--read .about-intro-text, .manifesto--read .mf-a, .manifesto--read .about-intro-highlight {
+  transition: color 1s cubic-bezier(.4, 0, .2, 1), text-decoration-color 1s cubic-bezier(.4, 0, .2, 1);
+}
+html.sw-dark .manifesto--read .about-intro-text,
+html.sw-dark .manifesto--read .mf-a { color: #fff; }
+html.sw-dark .manifesto--read .about-intro-highlight { color: #b9bcff; text-decoration-color: #b9bcff; }
+
+/* heading pinned inside the section, with a 01 / 06 counter under it */
+#works { margin-top: 0; }
+h2.statement.sw-title.sw-title--pinned {
+  position: absolute; top: clamp(96px, 13vh, 150px); left: 0; right: 0; z-index: 3;
+  margin: 0; padding: 0; pointer-events: none;
+}
+#works #count {
+  display: block; left: 0; right: 0;
+  top: calc(clamp(96px, 13vh, 150px) + clamp(48px, 6.8vw, 104px));
+  text-align: center; font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px; letter-spacing: .16em; opacity: .6;
+}
+
+/* counter under the cards instead of under the heading */
+#works #count { top: auto; bottom: clamp(56px, 13vh, 140px); }
+#works #count { display: none; }
+
+/* "View all" link under the cards */
+#works .sw-all {
+  left: 50%; right: auto; top: auto; bottom: clamp(56px, 13vh, 140px); transform: translateX(-50%);
+  pointer-events: auto; cursor: pointer; white-space: nowrap; color: #fff; opacity: .85;
+  font: 400 11px/1 var(--font-mono, ui-monospace, monospace);
+  text-transform: uppercase; letter-spacing: .04em; text-decoration: none;
+  border-bottom: 0.5px solid currentColor; padding-bottom: 3px;
+}
+#works .sw-all:hover { opacity: 1; }
+#works .sw-all span { display: inline-block; margin-left: .35em; transition: transform .3s ease; }
+#works .sw-all:hover span { transform: translateX(6px); }
+sed -i '' '/^grep -n/d' src/selected-works/components/SelectedWorks.css && printf '%s\n' '.sw-fade { height: 120vh; position: relative; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, #000 0%, #0d0d0d 18%, #333 38%, #7a7a7a 58%, #c9c9c9 78%, #f4f4f4 92%, #fff 100%) !important; }' >> src/selected-works/components/SelectedWorks.css
+
+
+#works { position: relative; z-index: 2; }
+#works .sw-title, #works .sw-all, #works #hint { --ink: calc(clamp(0, (var(--swk, 0) - 0.5) * 1000, 1) * 255); color: rgb(var(--ink), var(--ink), var(--ink)) !important; transition: color .35s ease; }
+#works .sw-all { position: absolute !important; bottom: clamp(24px, 5vh, 56px); right: clamp(16px, 3.3vw, 48px); left: auto !important; top: auto !important; transform: none !important; margin: 0 !important; z-index: 5; }
+.sw-name { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; --ink: calc(clamp(0, (var(--swk, 0) - 0.5) * 1000, 1) * 255); color: rgb(var(--ink), var(--ink), var(--ink)); transition: opacity .3s ease; }
+.xsec { background: #fff; position: relative; z-index: 1; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(-4vh -100vmax 0 -100vmax); }
+#works { isolation: isolate !important; position: relative; }
+html, html body, html main, html .page { background-color: color-mix(in srgb, #000 calc(var(--swk, 0) * 100%), #fff) !important; transition: none !important; }
+.xsec { margin-top: 15vh !important; }
+.xsec { padding-top: 4vh !important; }
+html.ab-open .xsec, html.nt-open .xsec { visibility: hidden !important; }
