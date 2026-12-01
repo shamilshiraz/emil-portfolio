@@ -75,7 +75,7 @@ export default function Manifesto() {
       const out = clamp((p - 0.05) / 0.35);              // first line fades out
       const inn = clamp((p - 0.45) / 0.45);              // second text lights up
 
-      el.dataset.out = out.toFixed(3);   // the headline dots drift apart as you scroll (see the dots effect below)
+      el.dataset.out = out.toFixed(3); if (window.innerWidth < 640) { const hh = el.querySelector("h1.mf-a"); if (hh) hh.style.opacity = String(1 - out); }   // the headline dots drift apart as you scroll (see the dots effect below)
       body.style.visibility = p < 0.42 ? 'hidden' : 'visible';
       wb.forEach((s, i) => { s.style.opacity = (0.12 + 0.88 * wordP(inn, i, wb.length, 4)).toFixed(3); });
       el.querySelectorAll(".mf-b .about-intro-highlight").forEach((h) => { const ok = parseFloat(h.parentElement.style.opacity) >= 0.95; h.dataset.ready = ok ? "1" : "0"; if (!ok && h.classList.contains("is-active")) setActive(null); });

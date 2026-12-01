@@ -84,3 +84,9 @@
 .manifesto.manifesto--read h1.mf-a { color: transparent !important; }
 .manifesto.manifesto--read .about-intro-text { font-weight: 400; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; color: #111; }
 .manifesto.manifesto--read .about-intro-highlight { color: #C70119 !important; text-decoration-color: #C70119 !important; }
+
+/* mobile: plain headline, no dot effect */
+@media (max-width: 640px) {
+  .manifesto--read .mf-dots { display: none !important; }
+  .manifesto.manifesto--read h1.mf-a { color: #111 !important; }
+}
