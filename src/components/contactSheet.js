@@ -159,3 +159,15 @@ if (typeof window !== 'undefined' && !window.__contactSheet) {
   }, true);
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root) close(); });
 }
+
+// logo = back to the very top of the home page
+if (typeof window !== "undefined" && !window.__logoTop) {
+  window.__logoTop = 1;
+  const toTop = () => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} window.scrollTo(0, 0); };
+  window.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest("a, button");
+    if (!t) return;
+    if (t.closest(".pnav") && t.querySelector("svg")) { e.preventDefault(); toTop(); return; }
+    if (t.matches(".ab-brand, .nt-brand")) { [80, 450, 900].forEach((ms) => setTimeout(toTop, ms)); }
+  }, true);
+}
