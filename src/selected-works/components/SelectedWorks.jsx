@@ -51,7 +51,7 @@ export default function SelectedWorks({ projects }) {
       const t = document.querySelector(".sw-title"), w = el.current.works;
       if (!t || !w) return;
       const a = t.getBoundingClientRect(), b = w.getBoundingClientRect(), vh = window.innerHeight;
-      const wr = document.getElementById("works").getBoundingClientRect(), kin = Math.min(1, Math.max(0, (vh * 0.6 - wr.top) / (vh * 0.6))), kout = Math.min(1, Math.max(0, (document.querySelector(".xsec") ? document.querySelector(".xsec").getBoundingClientRect().top : wr.bottom) / (vh * 0.05))), k0 = Math.min(kin, kout), k = k0 * k0 * (3 - 2 * k0); root.classList.remove("sw-dark"); root.style.setProperty("--swk", k.toFixed(3));
+      const wr = document.getElementById("works").getBoundingClientRect(), kin = Math.min(1, Math.max(0, (vh * 0.6 - wr.top) / (vh * 0.6))), kout = Math.min(1, Math.max(0, (document.querySelector(".xsec") ? document.querySelector(".xsec").getBoundingClientRect().top : wr.bottom) / (vh * 0.05))), k0 = Math.min(kin, kout), k = k0 * k0 * (3 - 2 * k0); root.classList.remove("sw-dark"); root.style.setProperty("--swk", k.toFixed(3)); root.classList.toggle("sw-on", k > 0.001);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
     check();

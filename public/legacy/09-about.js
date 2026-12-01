@@ -104,7 +104,7 @@
     if (history.state && history.state.ab) history.back();
     else { close(); if (location.hash === '#about') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } }
   }
-  function navLink() { return document.querySelector('.nav nav a[href="#about"]'); }
+  function navLink() { return document.querySelector('.pnav a[href="#about"]'); }
 
   ab.addEventListener('click', function (e) {
     var g = e.target.closest('[data-ab-go]'), s = e.target.closest('[data-ab-scroll]');
@@ -114,7 +114,7 @@
     var go = g.getAttribute('data-ab-go');
     if (go === 'stay') { ab.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
     if (go === 'works') pending = function () { var w = document.getElementById('works'); if (w) w.scrollIntoView(); };
-    else if (go === 'notes') pending = function () { var n = document.querySelector('.nav nav a[href="#notes"]'); if (n) n.click(); };
+    else if (go === 'notes') pending = function () { var n = document.querySelector('.pnav a[href="#notes"]'); if (n) n.click(); };
     requestClose();
   });
   addEventListener('keydown', function (e) { if (isOpen && e.key === 'Escape') requestClose(); });

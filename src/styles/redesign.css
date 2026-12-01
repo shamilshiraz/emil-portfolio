@@ -267,3 +267,15 @@ body { background: var(--bg); color: var(--fg); transition: background-color .25
 .xsec .rule-row .label { display: none; }
 .xsec h2.statement { text-align: left; max-width: 11em; text-wrap: balance; grid-column: auto; grid-row: auto; }
 .xsec .xhint { margin-left: auto; text-align: right; }
+
+/* Seven roles network: mobile */
+@media (max-width: 640px) {
+  .xn-pop, .xn-pop li, .xn-pop p { font-size: 13px !important; line-height: 1.45 !important; }
+  .xn-pop ul { padding-left: 1.1em !important; }
+  div:has(> .xn-bar) { width: 100% !important; max-width: none !important; box-sizing: border-box !important; }
+}
+
+/* intro: Creative + typed word on one baseline */
+#txt { align-items: baseline !important; }
+#txt > div { line-height: 1 !important; margin: 0 !important; padding: 0 !important; }
+#txt .role { align-items: baseline !important; }

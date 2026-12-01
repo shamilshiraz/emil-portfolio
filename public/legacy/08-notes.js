@@ -155,7 +155,7 @@
     if (history.state && history.state.nt) history.back();
     else { close(); if (/^#note/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } }
   }
-  function navLink() { return document.querySelector('.nav nav a[href="#notes"]'); }
+  function navLink() { return document.querySelector('.pnav a[href="#notes"]'); }
   function parse() {
     var h = location.hash;
     if (h === '#notes') return { v: 'list' };
@@ -182,7 +182,7 @@
     var to = g.getAttribute('data-nt-go');
     if (to === 'stay') { if (view !== 'list') go('list'); else nt.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
     if (to === 'works') pending = function () { var w = document.getElementById('works'); if (w) w.scrollIntoView(); };
-    else if (to === 'about') pending = function () { var a = document.querySelector('.nav nav a[href="#about"]'); if (a) a.click(); };
+    else if (to === 'about') pending = function () { var a = document.querySelector('.pnav a[href="#about"]'); if (a) a.click(); };
     requestClose();
   });
   addEventListener('keydown', function (e) {

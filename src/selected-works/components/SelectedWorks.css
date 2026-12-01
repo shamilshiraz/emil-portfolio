@@ -170,9 +170,9 @@ sed -i '' '/^grep -n/d' src/selected-works/components/SelectedWorks.css && print
 #works .sw-title, #works .sw-all, #works #hint { --ink: calc(clamp(0, (var(--swk, 0) - 0.5) * 1000, 1) * 255); color: rgb(var(--ink), var(--ink), var(--ink)) !important; transition: color .35s ease; }
 #works .sw-all { position: absolute !important; bottom: clamp(24px, 5vh, 56px); right: clamp(16px, 3.3vw, 48px); left: auto !important; top: auto !important; transform: none !important; margin: 0 !important; z-index: 5; }
 .sw-name { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; --ink: calc(clamp(0, (var(--swk, 0) - 0.5) * 1000, 1) * 255); color: rgb(var(--ink), var(--ink), var(--ink)); transition: opacity .3s ease; }
-.xsec { background: #fff; position: relative; z-index: 1; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(-4vh -100vmax 0 -100vmax); }
+.xsec:not(.ab-exp) { background: #fff; position: relative; z-index: 1; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(-4vh -100vmax 0 -100vmax); }
 #works { isolation: isolate !important; position: relative; }
-html, html body, html main, html .page { background-color: color-mix(in srgb, #000 calc(var(--swk, 0) * 100%), #fff) !important; transition: none !important; }
-.xsec { margin-top: 15vh !important; }
-.xsec { padding-top: 4vh !important; }
-html.ab-open .xsec, html.nt-open .xsec { visibility: hidden !important; }
+html.sw-on:not(.ab-open):not(.nt-open), html.sw-on:not(.ab-open):not(.nt-open) body, html.sw-on:not(.ab-open):not(.nt-open) main, html.sw-on:not(.ab-open):not(.nt-open) .page { background-color: color-mix(in srgb, #000 calc(var(--swk, 0) * 100%), #fff) !important; transition: none !important; }
+.xsec:not(.ab-exp) { margin-top: 15vh !important; }
+.xsec:not(.ab-exp) { padding-top: 4vh !important; }
+html.ab-open .xsec:not(.ab-exp), html.nt-open .xsec:not(.ab-exp) { visibility: hidden !important; }

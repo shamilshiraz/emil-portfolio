@@ -100,7 +100,7 @@ export default function Manifesto() {
     const h1 = el.querySelector('.mf-a');
     const spans = [...el.querySelectorAll('.mf-a .rw')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const RED = '#C70119', R = 90, STEP = 3, SIZE = 2;
+    const RED = '#C70119', R = 90, STEP = (window.innerWidth < 640 ? 2 : 3), SIZE = (window.innerWidth < 640 ? 1.25 : 2);
     let W = 0, H = 0, dpr = 1, pts = [], raf = 0, vis = false, rt = 0;
     const ptr = { x: -9999, y: -9999 };
 

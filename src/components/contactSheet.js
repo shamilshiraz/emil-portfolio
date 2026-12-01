@@ -30,6 +30,7 @@ const CSS = `
 .cs-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
 .cs-name { margin: 0; font-weight: 400; font-size: clamp(40px, 5.2vw, 88px); line-height: .95; letter-spacing: -.01em; }
 .cs-close { background: none; border: 0; padding: 4px 0; font: inherit; font-size: clamp(14px, 1.2vw, 18px); color: inherit; cursor: pointer; }
+.cs-close:focus { outline: none; }
 .cs-close:hover, .cs-close:focus-visible { text-decoration: underline; }
 .cs-body { display: grid; grid-template-columns: minmax(120px, 26%) 1fr; column-gap: 3vw; margin-top: clamp(120px, 24vh, 280px); }
 .cs-role { font-size: clamp(13px, 1.15vw, 17px); line-height: 1.15; margin: .35em 0 0; }
